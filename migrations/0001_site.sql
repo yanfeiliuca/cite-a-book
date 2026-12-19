@@ -1,0 +1,14 @@
+CREATE TABLE users(id TEXT PRIMARY KEY,google_sub TEXT NOT NULL UNIQUE,email TEXT NOT NULL,created_at INTEGER NOT NULL);
+CREATE TABLE sessions(token_hash TEXT PRIMARY KEY,user_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,expires_at INTEGER NOT NULL);
+CREATE INDEX sessions_user ON sessions(user_id);
+CREATE INDEX sessions_expiry ON sessions(expires_at);
+CREATE TABLE oauth_states(state_hash TEXT PRIMARY KEY,browser_hash TEXT NOT NULL,nonce TEXT NOT NULL,pkce_verifier TEXT NOT NULL,return_to TEXT NOT NULL,expires_at INTEGER NOT NULL);
+CREATE INDEX oauth_expiry ON oauth_states(expires_at);
+CREATE TABLE lookup_allowances(subject TEXT NOT NULL,utc_day TEXT NOT NULL,request_id TEXT NOT NULL,limit_value INTEGER NOT NULL,remaining INTEGER NOT NULL CHECK(remaining>=0),expires_at INTEGER NOT NULL,PRIMARY KEY(subject,utc_day,request_id));
+CREATE INDEX allowance_expiry ON lookup_allowances(expires_at);
+CREATE TABLE rate_limits(bucket TEXT NOT NULL,subject_hash TEXT NOT NULL,window_start INTEGER NOT NULL,hits INTEGER NOT NULL CHECK(hits>=0),expires_at INTEGER NOT NULL,PRIMARY KEY(bucket,subject_hash,window_start));
+CREATE INDEX rate_expiry ON rate_limits(expires_at);
+CREATE TABLE shelf_books(user_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,id TEXT NOT NULL,title TEXT NOT NULL CHECK(length(title) BETWEEN 1 AND 500),author TEXT NOT NULL,publisher TEXT NOT NULL,year TEXT NOT NULL,edition TEXT NOT NULL,isbn TEXT,source TEXT NOT NULL CHECK(source IN ('manual','open_library')),source_key TEXT,created_at INTEGER NOT NULL,PRIMARY KEY(user_id,id));
+CREATE INDEX shelf_owner_order ON shelf_books(user_id,created_at DESC,id DESC);
+CREATE TABLE shipsite_contact_messages(id TEXT PRIMARY KEY,name TEXT,email TEXT NOT NULL,subject TEXT NOT NULL,message TEXT NOT NULL,created_at INTEGER NOT NULL);
+CREATE INDEX contact_inbox_order ON shipsite_contact_messages(created_at DESC);

@@ -1,0 +1,46 @@
+{
+  "title": "Contact Cite a Book",
+  "description": "Write to Cite a Book through the form: report a wrong result, suggest a feature, ask about membership or billing, or make a privacy request.",
+  "h1": "Contact Cite a Book",
+  "heroText": "Use the message form on this page. Cite a Book is an independent site run by its owner, and the form reaches them directly.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "write-about",
+      "title": "What to write about",
+      "body": "Pick the line that fits and include what is listed with it.",
+      "items": [
+        {
+          "title": "A result that looks wrong",
+          "body": "Send the ISBN or title you entered, the style you chose, the entry you got and the one you expected."
+        },
+        {
+          "title": "A missing feature",
+          "body": "Say what you were trying to cite and what stopped you."
+        },
+        {
+          "title": "Membership or billing",
+          "body": "Give the email on your account and what happened. Terms for refunds are on the [refund page](/refund/)."
+        },
+        {
+          "title": "Privacy or deletion",
+          "body": "Give the account email and what to remove. The [privacy policy](/privacy/) explains what is kept."
+        }
+      ]
+    },
+    {
+      "id": "cannot-help",
+      "title": "What we cannot help with",
+      "body": "We cannot check your paper or settle what your instructor requires. For rules, see the style pages, starting with [APA 7](/apa/)."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Contact Cite a Book",
+    "author": {
+      "@type": "Organization",
+      "name": "Cite a Book"
+    }
+  }
+}

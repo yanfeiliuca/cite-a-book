@@ -1,0 +1,16 @@
+{
+  "name": "Cite a Book",
+  "short_name": "Cite a Book",
+  "description": "Find your book by title or ISBN, confirm the edition, fix missing fields and copy a ready reference and in-text citation. Free, no sign-in for the first result.",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#ffea64",
+  "theme_color": "#ffea64",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "type": "image/svg+xml",
+      "sizes": "any"
+    }
+  ]
+}

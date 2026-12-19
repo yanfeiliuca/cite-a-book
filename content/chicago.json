@@ -1,0 +1,199 @@
+{
+  "title": "Cite a Book Chicago Style: Free Footnote Generator",
+  "description": "Cite a book in Chicago style free: enter an ISBN or title, fix flagged fields, and copy your footnote and bibliography entry. See rules and worked examples.",
+  "h1": "Cite a Book in Chicago Style",
+  "heroText": "To cite a book in Chicago style, put a numbered footnote in the text and list the book again in the bibliography at the end. The free tool above builds both from an ISBN or title. Writing for a different class? Try [MLA 9](/mla/) or [APA 7](/apa/).",
+  "ctas": [
+    {
+      "label": "Cite my book in Chicago",
+      "href": "/chicago/",
+      "primary": true
+    },
+    {
+      "label": "See the MLA 9 version",
+      "href": "/mla/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "tool",
+      "title": "Look up your book",
+      "body": "Enter an ISBN or a title and the tool lists the editions it finds. It flags any missing or doubtful field for you to fix, then formats the footnote and the bibliography entry to copy."
+    },
+    {
+      "id": "rules",
+      "title": "Chicago rules for books",
+      "body": "This page follows the notes and bibliography system, where the first footnote carries the full details.",
+      "items": [
+        {
+          "title": "First footnote",
+          "body": "First name first: Toni Morrison, Beloved (New York: Alfred A. Knopf, 1987), 88. Place, publisher and year sit in parentheses, and the page follows."
+        },
+        {
+          "title": "Later footnotes",
+          "body": "After the first full note, shorten to the author’s last name, a short title and the page: Morrison, Beloved, 90."
+        },
+        {
+          "title": "Bibliography entry",
+          "body": "Last name first, with periods between elements: Morrison, Toni. Beloved. New York: Alfred A. Knopf, 1987. Entries run alphabetically with a hanging indent."
+        },
+        {
+          "title": "Several authors",
+          "body": "Two or three authors are all named, joined by “and”. A book with four or more authors lists all of them in the bibliography, up to ten, and uses the first author and et al. in the note."
+        },
+        {
+          "title": "Edition and ebook",
+          "body": "A later edition, such as 4th ed., follows the title. An ebook adds its format, for example Kindle or EPUB, after the publication details."
+        },
+        {
+          "title": "Author-date variant",
+          "body": "Chicago also has an author-date system, with the year after the author and a citation like (Morrison 1987, 88). The examples here use notes and bibliography."
+        }
+      ]
+    },
+    {
+      "id": "examples",
+      "title": "Chicago book examples",
+      "body": "Each row shows the footnote and the bibliography entry for the same book.",
+      "steps": [
+        {
+          "title": "Search",
+          "body": "Enter the ISBN from the back cover or the title of your book."
+        },
+        {
+          "title": "Check the details",
+          "body": "Confirm the publisher, place and year against your copy, and fix any field the tool flags."
+        },
+        {
+          "title": "Copy both",
+          "body": "Paste the footnote into your word processor’s footnote tool and the entry into your bibliography."
+        }
+      ],
+      "table": {
+        "caption": "Chicago notes and bibliography book patterns",
+        "columns": [
+          "Book type",
+          "Footnote",
+          "Bibliography"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "One author",
+              "1. Toni Morrison, Beloved (New York: Alfred A. Knopf, 1987), 88.",
+              "Morrison, Toni. Beloved. New York: Alfred A. Knopf, 1987."
+            ],
+            "status": "working",
+            "recordKey": "chicago-one-author",
+            "observedAt": "2026-12-18"
+          },
+          {
+            "cells": [
+              "Two authors, later edition",
+              "2. William Strunk Jr. and E. B. White, The Elements of Style, 4th ed. (Boston: Allyn and Bacon, 2000), 23.",
+              "Strunk, William, Jr., and E. B. White. The Elements of Style. 4th ed. Boston: Allyn and Bacon, 2000."
+            ],
+            "status": "working",
+            "recordKey": "chicago-two-authors",
+            "observedAt": "2026-12-18"
+          },
+          {
+            "cells": [
+              "Chapter in an edited book",
+              "3. First Last, “Chapter Title,” in Book Title, ed. First Last (Place: Publisher, Year), 15.",
+              "Last, First. “Chapter Title.” In Book Title, edited by First Last, 12-30. Place: Publisher, Year."
+            ],
+            "status": "working",
+            "recordKey": "chicago-chapter",
+            "observedAt": "2026-12-18"
+          }
+        ],
+        "lastCheckedAt": "2026-12-18"
+      }
+    },
+    {
+      "id": "start",
+      "title": "Cite your book now",
+      "body": "Your footnote and bibliography entry take one lookup.",
+      "items": [
+        {
+          "title": "Go to the tool",
+          "body": "Scroll up and enter your ISBN or title."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "question": "Should I include a bibliography if I use footnotes?",
+      "answer": "Often yes. In the notes and bibliography system, the bibliography lists every source in alphabetical order, even though footnotes already name them. Some instructors drop it for short papers, so check your assignment."
+    },
+    {
+      "question": "How do I cite the same book again?",
+      "answer": "Use a short note: the author’s last name, a short title and the page, such as Morrison, Beloved, 90. Your instructor may allow the older “Ibid.”, but the short note is the safer default."
+    },
+    {
+      "question": "Do I italicize the title in a footnote?",
+      "answer": "Yes. Book titles are italicized in both footnotes and the bibliography. Chapter titles go in quotation marks. When you paste the copied entry, keep the italics your word processor shows."
+    },
+    {
+      "question": "What if the tool flags a field or shows the wrong edition?",
+      "answer": "Edit the field before you copy, using the title page and copyright page of your own copy as the guide. If a result still looks wrong, [write to us through the contact form](/contact/) with the ISBN and what you expected."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "Cite a Book Chicago generator",
+        "applicationCategory": "EducationalApplication",
+        "operatingSystem": "Web",
+        "description": "Looks up a book by ISBN or title and formats a Chicago footnote and bibliography entry."
+      },
+      {
+        "@type": "Article",
+        "headline": "Cite a Book in Chicago Style",
+        "author": {
+          "@type": "Organization",
+          "name": "Cite a Book"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "name": "Cite a Book"
+        },
+        "mainEntityOfPage": "https://site.example/chicago/"
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Should I include a bibliography if I use footnotes?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Often yes. The bibliography lists every source alphabetically."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do I cite the same book again?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Use a short note: last name, short title and page."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Do I italicize the title in a footnote?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Book titles are italicized in footnotes and the bibliography."
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,213 @@
+{
+  "title": "Cite a Book MLA: Free MLA 9 Citation Generator",
+  "description": "Cite a book in MLA 9 free: enter an ISBN or title, fix flagged fields, and copy your Works Cited entry and in-text citation. See rules and worked examples.",
+  "h1": "Cite a Book in MLA 9",
+  "heroText": "To cite a book in MLA 9, give the author, the title in italics, the publisher and the year, then list the entry on your Works Cited page. The free tool above builds that entry from an ISBN or title and adds the in-text citation. Prefer another style? Try [APA 7](/apa/) or [Chicago](/chicago/).",
+  "ctas": [
+    {
+      "label": "Cite my book in MLA",
+      "href": "/mla/",
+      "primary": true
+    },
+    {
+      "label": "See the APA 7 version",
+      "href": "/apa/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "tool",
+      "title": "Look up your book",
+      "body": "Enter an ISBN or a title and the tool lists the editions it finds. It flags any missing or doubtful field for you to fix, then formats the MLA 9 entry and in-text citation to copy."
+    },
+    {
+      "id": "rules",
+      "title": "MLA 9 rules for books",
+      "body": "A book entry is built from a few elements in a fixed order, and the in-text citation points back to it.",
+      "items": [
+        {
+          "title": "Core order",
+          "body": "Author. Title in italics. Publisher, year. A book needs no city of publication and no “Print” label."
+        },
+        {
+          "title": "Authors",
+          "body": "One author: Last, First. Two: Last, First, and First Last. Three or more: the first author followed by et al."
+        },
+        {
+          "title": "Edition",
+          "body": "A later edition goes after the title, written “2nd ed.” and followed by a comma. Check it against the edition you actually hold."
+        },
+        {
+          "title": "Chapter in an edited book",
+          "body": "Put the chapter title in quotation marks, then the book in italics, then “edited by” and the editor’s name before the publisher."
+        },
+        {
+          "title": "Ebook",
+          "body": "An ebook is cited like the print book, with its format or platform named after the title when your reader needs to know which version you used."
+        },
+        {
+          "title": "In-text citation",
+          "body": "Use the author’s last name and the page, with no comma: (Morrison 88). The Works Cited list is alphabetical by author, with a hanging indent."
+        }
+      ]
+    },
+    {
+      "id": "examples",
+      "title": "MLA 9 book examples",
+      "body": "The same elements, shown for the book types students cite most.",
+      "steps": [
+        {
+          "title": "Search",
+          "body": "Type the title of Toni Morrison’s Beloved, or the ISBN printed on the back cover of your copy."
+        },
+        {
+          "title": "Pick your edition",
+          "body": "Choose the publisher and year that match the copy you read, since they appear in the entry."
+        },
+        {
+          "title": "Fix flagged fields",
+          "body": "Fill in anything the tool marks as missing, such as a publisher, before you copy."
+        },
+        {
+          "title": "Copy both",
+          "body": "Paste the entry into your Works Cited page and the in-text citation into your paragraph."
+        }
+      ],
+      "table": {
+        "caption": "MLA 9 book citation patterns",
+        "columns": [
+          "Book type",
+          "Works Cited entry",
+          "In-text citation"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "One author",
+              "Morrison, Toni. Beloved. Alfred A. Knopf, 1987.",
+              "(Morrison 88)"
+            ],
+            "status": "working",
+            "recordKey": "mla-one-author",
+            "observedAt": "2026-12-18"
+          },
+          {
+            "cells": [
+              "Two authors, later edition",
+              "Strunk, William, Jr., and E. B. White. The Elements of Style. 4th ed., Allyn and Bacon, 2000.",
+              "(Strunk and White 23)"
+            ],
+            "status": "working",
+            "recordKey": "mla-two-authors",
+            "observedAt": "2026-12-18"
+          },
+          {
+            "cells": [
+              "Three or more authors",
+              "Last, First, et al. Title. Publisher, Year.",
+              "(Last et al. 45)"
+            ],
+            "status": "working",
+            "recordKey": "mla-three-authors",
+            "observedAt": "2026-12-18"
+          },
+          {
+            "cells": [
+              "Chapter in an edited book",
+              "Last, First. “Chapter Title.” Book Title, edited by First Last, Publisher, Year, pp. 12-30.",
+              "(Last 15)"
+            ],
+            "status": "working",
+            "recordKey": "mla-chapter",
+            "observedAt": "2026-12-18"
+          }
+        ],
+        "lastCheckedAt": "2026-12-18"
+      }
+    },
+    {
+      "id": "start",
+      "title": "Cite your book now",
+      "body": "Your MLA 9 entry takes one lookup.",
+      "items": [
+        {
+          "title": "Go to the tool",
+          "body": "Scroll up and enter your ISBN or title."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "question": "How do I cite a book with no author in MLA?",
+      "answer": "Begin the entry with the title and alphabetize it by the first main word, ignoring “A”, “An” and “The”. In the text, use a shortened title in quotation marks or italics, followed by the page: (“Title” 40)."
+    },
+    {
+      "question": "What do I cite for an ebook with no page numbers?",
+      "answer": "Use a chapter or section label in place of the page, such as (Morrison, ch. 3). If the ebook has fixed page numbers matching the print book, cite those pages as usual."
+    },
+    {
+      "question": "Do I need the publisher’s city in MLA 9?",
+      "answer": "No. MLA 9 book entries give the publisher and year only. If a book has two publishers, separate their names with a slash. If a publisher is the same as the author, skip the author and begin with the title."
+    },
+    {
+      "question": "What if the tool flags a field or shows the wrong edition?",
+      "answer": "Edit the field before you copy, using the title page and copyright page of your own copy as the guide. If a result still looks wrong, [write to us through the contact form](/contact/) with the ISBN and what you expected."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "Cite a Book MLA 9 generator",
+        "applicationCategory": "EducationalApplication",
+        "operatingSystem": "Web",
+        "description": "Looks up a book by ISBN or title and formats an MLA 9 Works Cited entry and in-text citation."
+      },
+      {
+        "@type": "Article",
+        "headline": "Cite a Book in MLA 9",
+        "author": {
+          "@type": "Organization",
+          "name": "Cite a Book"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "name": "Cite a Book"
+        },
+        "mainEntityOfPage": "https://site.example/mla/"
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How do I cite a book with no author in MLA?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Begin the entry with the title and alphabetize it by the first main word."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What do I cite for an ebook with no page numbers?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Use a chapter or section label in place of the page."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Do I need the publisher’s city in MLA 9?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. MLA 9 book entries give the publisher and year only."
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

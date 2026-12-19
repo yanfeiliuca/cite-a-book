@@ -1,0 +1,17 @@
+{
+  "available": [
+    "/images/entities/mla-one-author.svg",
+    "/images/entities/mla-two-authors.svg",
+    "/images/entities/mla-three-authors.svg",
+    "/images/entities/mla-chapter.svg",
+    "/images/entities/chicago-one-author.svg",
+    "/images/entities/chicago-two-authors.svg",
+    "/images/entities/chicago-chapter.svg",
+    "/images/entities/lookups-per-day.svg",
+    "/images/entities/saved-books.svg",
+    "/images/entities/batch-export.svg",
+    "/images/entities/apa-7-mla-9-and-chicago-formats.svg",
+    "/images/entities/billing.svg"
+  ],
+  "missing": []
+}

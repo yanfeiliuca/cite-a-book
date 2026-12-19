@@ -1,0 +1,43 @@
+{
+  "title": "Terms of Use – Cite a Book",
+  "description": "The terms for using Cite a Book: acceptable use, what the citations do and do not promise, liability, accounts, and independence from the brands named.",
+  "h1": "Terms of Use",
+  "heroText": "By using Cite a Book you agree to these terms. They are short on purpose.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "use",
+      "title": "Acceptable use",
+      "body": "Use the tool to format citations for books you are writing about. Do not overload it with automated requests, try to bypass its daily limit, or use it for anything illegal."
+    },
+    {
+      "id": "accuracy",
+      "title": "Check every citation",
+      "body": "Citations are generated from public book data and the style rules, and some fields may be wrong or missing. You are responsible for checking each one against your copy and your instructor's rules. No result is guaranteed to be accepted."
+    },
+    {
+      "id": "liability",
+      "title": "Liability",
+      "body": "The service is provided as it is. To the extent the law allows, Cite a Book is not liable for marks, grades or losses that follow from a citation you used."
+    },
+    {
+      "id": "accounts",
+      "title": "Accounts and ending use",
+      "body": "Membership uses your email. You can stop any time, and we may suspend an account that breaks these terms. Paid plans are billed by a hosted checkout; see the [refund page](/refund/) for refunds and the [privacy policy](/privacy/) for your data."
+    },
+    {
+      "id": "independence",
+      "title": "Independence",
+      "body": "Cite a Book is independent and not affiliated with APA, MLA, the University of Chicago or any publisher or brand it names. Questions go through the [contact page](/contact/)."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Terms of Use",
+    "author": {
+      "@type": "Organization",
+      "name": "Cite a Book"
+    }
+  }
+}

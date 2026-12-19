@@ -1,0 +1,140 @@
+{
+  "title": "Cite a Book APA: Free APA 7 Book Citation Generator",
+  "description": "Cite a book in APA 7 from an ISBN or title. Choose the edition, fix flagged fields and copy the reference list entry and in-text citation. Rules and examples below.",
+  "h1": "Cite a Book in APA 7",
+  "heroText": "Look up your book by ISBN or title, confirm the edition, and copy an APA 7 reference entry with its in-text citation.",
+  "ctas": [
+    {
+      "label": "Format my APA citation",
+      "href": "/apa/",
+      "primary": true
+    },
+    {
+      "label": "Try another style",
+      "href": "/mla/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "tool",
+      "title": "Your APA 7 book citation",
+      "body": "The result below is an APA 7 reference entry and in-text citation, with missing or doubtful fields marked for you to fix."
+    },
+    {
+      "id": "rules",
+      "title": "APA 7 book rules",
+      "body": "An APA 7 book entry has four parts: author, date, title and source. The [APA Publication Manual](https://apastyle.apa.org/products/publication-manual-7th-edition) sets them; a [university APA 7 guide](https://libguides.jcu.edu.au/apa/reference-list) shows more cases.",
+      "items": [
+        {
+          "title": "Author",
+          "body": "Surname, then initials: Kahneman, D. List up to 20 authors in the reference list, joined by commas with an ampersand before the last."
+        },
+        {
+          "title": "Date",
+          "body": "Year of the edition you used, in brackets and followed by a full stop. A revised edition has its own year."
+        },
+        {
+          "title": "Title and edition",
+          "body": "Italicise the book title in sentence case. Put the edition after it in plain brackets, such as (3rd ed.), and leave it out for a first edition."
+        },
+        {
+          "title": "Publisher",
+          "body": "Name the publisher without the city. If the author is also the publisher, leave the author out of the publisher slot."
+        },
+        {
+          "title": "Edited book",
+          "body": "Add (Ed.) after the editor's initials when the whole book is edited: Editor, E. E. (Ed.). (2019). Title. Publisher."
+        },
+        {
+          "title": "In-text citation",
+          "body": "Use author and year: (Kahneman, 2011). Two authors are joined with an ampersand; three or more become the first author plus et al."
+        }
+      ]
+    },
+    {
+      "id": "examples",
+      "title": "APA 7 examples",
+      "body": "Each example shows the reference list entry and how it appears in the text.",
+      "steps": [
+        {
+          "title": "Single author, first edition",
+          "body": "Reference: Kahneman, D. (2011). Thinking, fast and slow. Farrar, Straus and Giroux. In text: (Kahneman, 2011)."
+        },
+        {
+          "title": "Later edition",
+          "body": "Reference: Author, A. A. (2020). Title of book (3rd ed.). Publisher. In text: (Author, 2020). The edition number is what lets a reader find your copy."
+        },
+        {
+          "title": "Two or more authors",
+          "body": "Reference: Author, A. A., & Writer, B. B. (2018). Title of book. Publisher. In text: (Author & Writer, 2018), or Author and Writer (2018) in a sentence."
+        },
+        {
+          "title": "Ebook with a DOI",
+          "body": "Cite it like a printed book and add the DOI as a link after the publisher. Skip any reader app or device name."
+        }
+      ]
+    },
+    {
+      "id": "next",
+      "title": "Another style or a quick check",
+      "body": "Your course may ask for something else: see the [MLA 9 version](/mla/) or the [Chicago version](/chicago/). Start from the [home page](/) to look up a different book."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Do I include the city of the publisher?",
+      "answer": "No. APA 7 dropped the publisher's location. Give the publisher's name only, in the form it appears on the title page or copyright page."
+    },
+    {
+      "question": "When is the edition included?",
+      "answer": "Whenever the book is not a first edition, written as (2nd ed.) or (Rev. ed.) after the title. The year is still the year of the edition you read."
+    },
+    {
+      "question": "How do I cite an edited book in APA?",
+      "answer": "If you use the whole book, list the editor with (Ed.) in place of the author. If you use one chapter, cite the chapter author instead, following your instructor's guidance."
+    },
+    {
+      "question": "What does the tool mark for me to check?",
+      "answer": "It marks fields it could not find or that look doubtful, such as a missing publisher or an uncertain year, so you can compare them with the title page of your copy before you copy the entry."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "Cite a Book: APA 7",
+        "applicationCategory": "EducationalApplication",
+        "operatingSystem": "Any",
+        "description": "Formats an APA 7 book reference entry and in-text citation from an ISBN or title.",
+        "url": "https://site.example/apa/"
+      },
+      {
+        "@type": "Article",
+        "headline": "Cite a Book in APA 7",
+        "author": {
+          "@type": "Organization",
+          "name": "Cite a Book"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "name": "Cite a Book"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Do I include the city of the publisher?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. APA 7 dropped the publisher's location."
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

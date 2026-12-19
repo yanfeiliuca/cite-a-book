@@ -1,0 +1,129 @@
+{
+  "title": "Cite a Book: Free Book Citation Generator",
+  "description": "Cite a book from its ISBN or title. Pick the edition, fix flagged fields, and copy an APA 7, MLA 9 or Chicago reference plus the in-text citation. Free to start.",
+  "h1": "Cite a Book from Its ISBN or Title",
+  "heroText": "Type an ISBN or a title, pick the edition you are holding, and copy a finished book citation in APA 7, MLA 9 or Chicago style. It is free, needs no account to start, and marks the fields that are missing or look doubtful before you copy.",
+  "ctas": [
+    {
+      "label": "Cite my book",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "See the APA 7 rules",
+      "href": "/apa/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "tool",
+      "title": "Look up your book",
+      "body": "Enter an ISBN or a title. You get the book's editions, a list of anything that needs checking, and a reference entry with its in-text citation ready to copy."
+    },
+    {
+      "id": "how-it-works",
+      "title": "How it works",
+      "body": "Three steps take you from a title on your desk to a citation you can paste.",
+      "steps": [
+        {
+          "title": "Find the edition",
+          "body": "Search by ISBN or title. Cite a Book lists the editions it finds, so you can match the one in your hands by year and publisher instead of taking the first hit."
+        },
+        {
+          "title": "Fix what is flagged",
+          "body": "Missing or doubtful fields, such as a blank publisher or an unclear year, are marked. Check the title page of your copy and correct them; if no match turns up, fill the book in by hand."
+        },
+        {
+          "title": "Copy the citation",
+          "body": "Choose APA 7, MLA 9 or Chicago. You get the reference entry for your reference list or works cited page, plus the matching in-text citation."
+        }
+      ]
+    },
+    {
+      "id": "formats",
+      "title": "Pick your style",
+      "body": "Your instructor's style decides the layout. Each page below has its own rules and worked examples.",
+      "items": [
+        {
+          "title": "APA 7",
+          "body": "Author, year, title and publisher. Read how to [cite a book in APA 7](/apa/), including edition and edited book entries."
+        },
+        {
+          "title": "MLA 9",
+          "body": "Built from core elements and ending in a works cited entry. See [the MLA 9 book format](/mla/)."
+        },
+        {
+          "title": "Chicago",
+          "body": "A footnote for the first mention and a bibliography entry. See [the Chicago book format](/chicago/)."
+        }
+      ]
+    },
+    {
+      "id": "sources",
+      "title": "Where the rules come from",
+      "body": "The layouts follow the style owners' own guidance: the [APA Publication Manual, seventh edition](https://apastyle.apa.org/products/publication-manual-7th-edition) and the [MLA works cited quick guide](https://style.mla.org/works-cited/works-cited-a-quick-guide). Your instructor's rules win if they differ."
+    },
+    {
+      "id": "start",
+      "title": "Cite your book now",
+      "body": "Your ISBN is on the back cover or the copyright page. [Cite my book](/) with it."
+    }
+  ],
+  "faq": [
+    {
+      "question": "How do I cite a book?",
+      "answer": "Give the author, year, title, edition if it is not the first, and publisher, laid out in the style your course asks for. Enter the ISBN or title above and Cite a Book fills these in, flags gaps, and writes the entry plus its in-text citation."
+    },
+    {
+      "question": "Is it free?",
+      "answer": "Yes. Each tool can be used 5 times a day with no account. After that, a free email membership lets you continue. Paid saving and batch export are separate and optional."
+    },
+    {
+      "question": "What if my book is not found?",
+      "answer": "Fill in the author, year, title and publisher by hand and the same formatting applies. The title page and copyright page of your copy have everything needed."
+    },
+    {
+      "question": "Why does the edition matter?",
+      "answer": "Page numbers, years and sometimes the publisher change between editions, and a reader following your citation needs the same one you used. Pick the edition that matches your copy."
+    },
+    {
+      "question": "Do you cover chapters or ebooks?",
+      "answer": "The tool formats whole books. For an edited book or an ebook, check the format rules on each style page, and use your instructor's guidance for a single chapter."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "Cite a Book",
+        "applicationCategory": "EducationalApplication",
+        "operatingSystem": "Any",
+        "description": "Looks up a book by ISBN or title and formats an APA 7, MLA 9 or Chicago reference entry and in-text citation.",
+        "url": "https://site.example/"
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How do I cite a book?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Give the author, year, title, edition if it is not the first, and publisher, laid out in the style your course asks for."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is it free?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Each tool can be used 5 times a day with no account."
+            }
+          }
+        ]
+      }
+    ]
+  }
+}
