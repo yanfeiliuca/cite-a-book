@@ -16,18 +16,30 @@ export function CitationDesk({u,initial}:{u:UiStrings,initial:Style}){
  function notify(s:string){T(s);clearTimeout(timer.current);timer.current=window.setTimeout(()=>T(''),2000)}
  const ready=!!(manual?book.title:query).trim(),busy=progress>0
  function clear(){controller.current?.abort();P(0);D(false);R([]);B(empty);E('');H(false)}
- async function run(){
+ async function run(form:HTMLFormElement){
  if(busy){clear();return}
- if(!ready){E(manual?u.needTitle:u.required);document.getElementById(manual?'title':'query')?.focus();return}
+ if(controller.current&&!controller.current.signal.aborted)return
+ const input=String(new FormData(form).get('query')??'')
+ if(!manual)Q(input)
+ const term=input.trim()
+ if(manual?!ready:!term){E(manual?u.needTitle:u.required);document.getElementById(manual?'title':'query')?.focus();return}
  E('');if(manual){D(true);H(false);reveal('answer');return}
- const isbn=isbnText(query.trim());if(/^\d{8,}[X]?$/.test(isbn)&&!validISBN(isbn)){E(u.invalid);return}
+ const isbn=isbnText(term);if(/^\d{8,}[X]?$/.test(isbn)&&!validISBN(isbn)){E(u.invalid);return}
  clear();const ctrl=new AbortController();controller.current=ctrl;P(5)
+ let searching=false
  try{
- const a=await fetch('/api/lookup/allowance',{method:'POST',headers:{'Content-Type':'application/json'},body:'{}',signal:ctrl.signal});if(a.status===429||a.status===403){E(u.limit);return}
- const found=await lookup(query.trim(),ctrl.signal,n=>{if(!ctrl.signal.aborted)P(n)})
+ const charge=()=>fetch('/api/lookup/allowance',{method:'POST',headers:{'Content-Type':'application/json'},body:'{}',signal:ctrl.signal})
+ // Serialize first use across tabs so they share the server-issued cookie.
+ const a=await (navigator.locks?navigator.locks.request('cite-allowance',{signal:ctrl.signal},charge):charge())
+ if(ctrl.signal.aborted)return
+ if(a.status===429){E(u.limit);return}
+ if(!a.ok||!(await a.json()).ok){E(u.service);return}
+ if(ctrl.signal.aborted)return
+ searching=true
+ const found=await lookup(term,ctrl.signal,n=>{if(!ctrl.signal.aborted)P(n)})
  if(ctrl.signal.aborted)return
  R(found);if(!found.length)E(u.notFound);else reveal('editions')
- }catch{if(!ctrl.signal.aborted)E(u.unavailable)}finally{if(!ctrl.signal.aborted)P(0)}
+ }catch{if(!ctrl.signal.aborted)E(searching?u.unavailable:u.service)}finally{if(controller.current===ctrl){controller.current=null;P(0)}}
  }
  function select(b:Book){B(b);D(true);E('');H(false);reveal('answer')}
  const field=(k:keyof Book)=><Field key={k} htmlFor={k} label={u[k]}><input id={k} name={k} data-tool-input={k} value={book[k]} onChange={e=>{B({...book,[k]:e.target.value});E('')}}/></Field>
@@ -42,10 +54,10 @@ export function CitationDesk({u,initial}:{u:UiStrings,initial:Style}){
  const state=busy?'working':error?'error':done?'result':'idle'
  return <ToolFrame id="cite" label={u.tool} state={state} className="desk">
  <div className="ss-stack" data-capability="cite" data-operation="cite" data-tool="cite" data-state={state} data-error={error?'lookup':undefined}>
- <form onSubmit={e=>{e.preventDefault();run()}}>
+ <form onSubmit={e=>{e.preventDefault();run(e.currentTarget)}}>
  {!manual?<Field htmlFor="query" label={u.query}><input id="query" name="query" data-tool-input="query" autoComplete="off" placeholder={u.placeholder} value={query} onChange={e=>{clear();Q(e.target.value)}}/></Field>:!done?editor:null}
  {error&&<p role="alert">{error}</p>}
- {(!manual||!done)&&<PrimaryAction type="submit" aria-disabled={!ready} data-tool-action="primary" data-tool-primary="cite">{busy?u.cancel:manual?ready?u.make:u.needTitle:ready?u.start:u.wait}</PrimaryAction>}
+ {(!manual||!done)&&<PrimaryAction type="submit" aria-disabled={manual&&!ready} data-tool-action="primary" data-tool-primary="cite">{busy?u.cancel:manual?ready?u.make:u.needTitle:ready?u.start:u.wait}</PrimaryAction>}
  </form>
  {busy&&<div role="status">{u.search}<progress value={progress} max="100"/></div>}
  {!done&&<button className="alternate ss-secondary" type="button" onClick={()=>{clear();M(!manual)}}>{manual?u.back:u.manual}</button>}

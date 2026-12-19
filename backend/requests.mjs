@@ -1,13 +1,13 @@
 const reply=(status=200)=>Response.json({ok:status===200},{status,headers:{'Cache-Control':'no-store'}})
 const events=new Set(['page_view','task_start','task_complete','task_error','download','price_view','export','copy'])
-async function allowed(request,db,path){
+async function allowed(subject,db,path){
  const day=Math.floor(Date.now()/86400000)
- const bytes=new TextEncoder().encode([path,day,request.headers.get('CF-Connecting-IP')].join(':'))
+ const bytes=new TextEncoder().encode([path,day,subject].join(':'))
  const bucket=btoa(String.fromCharCode(...new Uint8Array(await crypto.subtle.digest('SHA-256',bytes))))
  const [,result]=await db.batch([
  db.prepare('DELETE FROM daily_usage WHERE day < ?').bind(day),
- db.prepare('INSERT INTO daily_usage VALUES(?,?,1) ON CONFLICT(bucket) DO UPDATE SET count=count+1 RETURNING count').bind(bucket,day)])
- return result.results[0].count<=5
+ db.prepare('INSERT INTO daily_usage VALUES(?,?,1) ON CONFLICT(bucket) DO UPDATE SET count=count+1 WHERE count<5 RETURNING count').bind(bucket,day)])
+ return result.results.length===1
 }
 export async function handle(request,{DB}){
  if(new URL(request.url).pathname==='/api/auth/config'&&request.method==='GET')return Response.json({enabled:false,configured:false});
@@ -31,11 +31,23 @@ export async function handle(request,{DB}){
   await DB.prepare('INSERT INTO shipsite_events(id,name,path,props,occurred_at,sid) VALUES(?,?,?,?,?,?)').bind('evt_'+crypto.randomUUID().replaceAll('-','').slice(0,16),name,page,JSON.stringify(clean),new Date().toISOString(),'').run()
   return reply()
  }
- if(pathname==='/api/lookup/allowance')return reply(await allowed(request,DB,pathname)?200:429)
+ if(pathname==='/api/lookup/allowance'){
+  const cookie=request.headers.get('Cookie')||''
+  const visitor=cookie.match(/(?:^|;\s*)cite_visitor=([a-f0-9]{32})(?:;|$)/)?.[1]
+  const id=visitor||crypto.randomUUID().replaceAll('-','')
+  try{
+   const response=reply(await allowed(id,DB,pathname)?200:429)
+   if(!visitor){
+    const secure=request.url.startsWith('https:')?'; Secure':''
+    response.headers.set('Set-Cookie',`cite_visitor=${id}; Path=/; HttpOnly; SameSite=Lax; Max-Age=${86400-Math.floor(Date.now()/1000)%86400}${secure}`)
+   }
+   return response
+  }catch{return reply(503)}
+ }
  if(pathname==='/api/_site/contact'){
   const {email,message}=body
   if(typeof email!=='string'||typeof message!=='string'||!message.trim()||message.length>5000||email.length>254||!/^\S+@[^\s@]+\.\S+$/.test(email))return reply(400)
-  if(!await allowed(request,DB,pathname))return reply(429)
+  if(!await allowed(request.headers.get('CF-Connecting-IP'),DB,pathname))return reply(429)
   const payload=JSON.stringify({name:'',email,message:message.trim()})
   await DB.prepare('INSERT INTO shipsite_contact_messages(id,path,payload,created_at) VALUES(?,?,?,?)').bind('msg_'+crypto.randomUUID().replaceAll('-','').slice(0,16),'/contact/',payload,new Date().toISOString()).run()
   return reply()

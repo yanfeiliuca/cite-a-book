@@ -12,8 +12,13 @@ const catalogue:Book[]=[
 const year=(s:string)=>s?.match(/\b\d{4}\b/)?.[0]||''
 export async function lookup(query:string,signal:AbortSignal,stage:(n:number)=>void):Promise<Book[]>{
  const code=isbnText(query),exact=validISBN(code)
- const cached=catalogue.filter(b=>exact?b.isbn===code:query.length>=4&&b.title.toLowerCase().includes(query.toLowerCase()))
- if(exact&&cached.length)return cached
+ // Compare the shared registration digits of ISBN-10 and its 978 ISBN-13.
+ if(exact){
+  const local=catalogue.find(b=>b.isbn===code||
+   (code.length===10&&b.isbn.slice(0,12)==='978'+code.slice(0,9)))
+  if(local)return [local]
+ }
+ const cached=exact?[]:catalogue.filter(b=>query.length>=4&&b.title.toLowerCase().includes(query.toLowerCase()))
  async function get(path:string){const r=await fetch(root+path,{signal});if(r.status===404)return null;if(!r.ok)throw Error('library');return r.json()}
  try{
  if(exact){
