@@ -196,12 +196,21 @@ async function retainedStyle(request, response, env, ctx) {
   return response;
 }
 
-export default {
+import {handle} from './backend/requests.mjs';
+export default { async fetch(request,env,ctx){
+ const response = await site.fetch(request,env,ctx);
+ if(env.SHIPSITE_ENVIRONMENT==='production') return response;
+ const result=new Response(response.body,response);
+ result.headers.set('X-Robots-Tag','noindex, nofollow');
+ return result;
+}};
+const site = {
   async fetch(request, env, ctx) {
     const secureUrl = httpsRedirectFor(request.url);
     if (secureUrl) return new Response(null, { status: httpsRedirectStatus(request.method), headers: { Location: secureUrl, "Cache-Control": "public, max-age=3600" } });
     const canonical = publicHostRedirect(request, env);
     if (canonical) return Response.redirect(canonical, 308);
+    if(new URL(request.url).pathname.startsWith('/api/')) return handle(request,env);
     const response = await retainedStyle(request, await env.ASSETS.fetch(request), env, ctx);
     const headers = new Headers(response.headers);
     const cacheControl = cacheControlFor(new URL(request.url).pathname, response.status);

@@ -43,3 +43,13 @@
   --radius-panel: var(--radius);
   --radius-control: var(--radius-control);
 }
+
+.folioHead{max-width:80ch;margin-inline:auto;padding:clamp(36px,6vw,88px) 24px;text-align:center}
+.folioHead h1{font-size:clamp(38px,5vw,72px);letter-spacing:-.045em;line-height:1.04;text-wrap:balance;font-weight:750}
+.folioHead>p{margin:20px auto 0;max-width:64ch;text-wrap:balance;line-height:1.55}
+.inbox{background:white;color:var(--text);margin:32px auto 0;max-width:660px;text-align:left;padding:clamp(20px,3vw,40px);display:grid;gap:20px;border-radius:var(--radius)}
+.inbox :is(input,textarea){padding:14px;border:2px solid var(--line);border-radius:8px;width:100%;font:inherit}
+.inbox :is(input,textarea):hover{border-color:var(--accent);background:#fffce4}
+.inbox textarea{resize:vertical}
+.inbox p:empty{margin-top:-20px}
+body .ss-plan{box-shadow:none!important}body .ss-faq,body .ss-faq-item{border:none!important}body .ss-faq-item{background:#eef5ef;margin-block:12px;padding-inline:20px;border-radius:12px}body .ss-scroll{overflow:auto;max-width:100%}body .ss-scroll table{min-width:640px}body .desk form{display:grid;gap:18px}body main p{max-width:80ch}

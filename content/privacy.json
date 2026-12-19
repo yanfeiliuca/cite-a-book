@@ -1,8 +1,8 @@
 {
   "title": "Privacy Policy – Cite a Book",
-  "description": "What Cite a Book collects when you look up a book, sign up or write to us, why it is kept, and how to ask for your data to be deleted.",
+  "description": "How Cite a Book handles book searches, locally saved references, anonymous usage events and support messages.",
   "h1": "Privacy policy",
-  "heroText": "Cite a Book is an independent site run by its owner. This page says what it keeps when you look up an ISBN, create an account or send a message.",
+  "heroText": "This page explains where your search, saved books and messages go when you use Cite a Book.",
   "ctas": [
     {
       "label": "Ask a privacy question",
@@ -14,34 +14,26 @@
     {
       "id": "what-we-collect",
       "title": "What we collect",
-      "body": "We keep only what the service needs to work.",
+      "body": "You can use [Cite a Book](/) without an account.",
       "items": [
         {
-          "title": "Lookups",
-          "body": "The ISBN or title you enter is used to find the book and format its reference entry."
+          "title": "Searches",
+          "body": "When you look up a title or ISBN, your browser sends the query to Open Library. A cover request also tells the cover service which image to return. You can enter book details manually instead."
         },
         {
-          "title": "Account",
-          "body": "Your email address, used to confirm sign-up and sign-in and to count your daily lookups."
+          "title": "References",
+          "body": "The browser formats your references and keeps your saved list on this device. Other people using the same browser profile may see it."
         },
         {
-          "title": "Saved books",
-          "body": "Books you save to your reference list on a Plus plan are stored against your account."
-        },
-        {
-          "title": "Messages",
-          "body": "What you write in the contact form, kept so the owner can reply."
-        },
-        {
-          "title": "Payments",
-          "body": "Stripe processes Plus payments. We receive the plan and status, never your card number."
+          "title": "Contact",
+          "body": "If you send a message, we store your reply email and message so the site owner can respond. Please leave out payment information."
         }
       ]
     },
     {
       "id": "your-choices",
       "title": "Your choices",
-      "body": "Ask through the [contact form](/contact/) to see, correct or delete your data, including saved books and your account. Cookie details are on the [cookie policy](/cookies/). Use of the service is covered by the [terms of use](/terms/)."
+      "body": "Remove a book from the list or clear site data in this browser to erase your saved references. To ask about a message you sent, use the same email address so we can find it."
     },
     {
       "id": "your-files",

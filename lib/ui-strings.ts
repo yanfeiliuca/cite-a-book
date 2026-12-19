@@ -18,6 +18,8 @@
 /** Every string the site's code uses, in the primary language. */
 const primary = {
   skip:'Skip to content', menu:'Menu', close:'Close', navigation:'Main navigation', credit:'Built with ShipSite',
+  replyTo:'Reply email',writeMessage:'Message',sendMessage:'Send message',sendingMessage:'Sending…',messageSaved:'Message received. Thank you.',sendFailed:'Your message was not saved. Please try again.',slowDown:'Too many messages. Please wait before sending another.',
+  freePlan:'Free',futurePlan:'Plus',freePrice:'$0',planned:'Coming soon',freeBenefits:'Five book lookups per day|Manual entry and citation editing|A reading list saved in this browser',plannedBenefits:'Look up several ISBNs at once|Sync your shelf across devices',
   query:'ISBN or title', placeholder:'9780143127741', start:'Look up book', wait:'Enter ISBN or title', tool:'Look up your book', search:'Searching Open Library', cancel:'Cancel', choose:'Choose your edition', library:'Open Library',
   notFound:'No matching edition found. Check the ISBN or enter the book manually.', unavailable:'Open Library didn’t respond. Try again or enter the book manually.', invalid:'Check the ISBN digits and try again.', required:'Enter an ISBN or book title first.', manual:'Enter manually', back:'Search by ISBN or title',
   style:'Citation style', apa:'APA 7', mla:'MLA 9', chicago:'Chicago', author:'Author', title:'Book title', publisher:'Publisher', year:'Publication year', edition:'Edition', page:'Page number', translator:'Translator', editor:'Editor', doi:'DOI', url:'URL', isbn:'ISBN', cover:'Cover', names:'Use first name then last name. Separate authors with semicolons.',
