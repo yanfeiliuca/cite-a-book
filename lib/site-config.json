@@ -883,14 +883,6 @@
     "requiresBilling": false
   },
   "publicSalesAllowed": false,
-  "freeFirstLaunch": {
-    "reason": "no_domain",
-    "deferred": [
-      "own_domain",
-      "google_sign_in",
-      "payment_platform"
-    ]
-  },
   "runtimePrivacy": {
     "analytics": "aggregate",
     "requiresConsent": false
@@ -1187,5 +1179,13 @@
       ]
     }
   ],
-  "footerNote": "Cite a Book is independent of the publishers of the style manuals and the catalogs it searches."
+  "footerNote": "Cite a Book is independent of the publishers of the style manuals and the catalogs it searches.",
+  "freeFirstLaunch": {
+    "reason": "no_domain",
+    "deferred": [
+      "own_domain",
+      "google_sign_in",
+      "payment_platform"
+    ]
+  }
 }

@@ -53,3 +53,5 @@
 .inbox textarea{resize:vertical}
 .inbox p:empty{margin-top:-20px}
 body .ss-plan{box-shadow:none!important}body .ss-faq,body .ss-faq-item{border:none!important}body .ss-faq-item{background:#eef5ef;margin-block:12px;padding-inline:20px;border-radius:12px}body .ss-scroll{overflow:auto;max-width:100%}body .ss-scroll table{min-width:640px}body .desk form{display:grid;gap:18px}body main p{max-width:80ch}
+
+.desk .switches button[aria-pressed="true"] { background: var(--accent); color: var(--on-accent); border-color: var(--accent); text-decoration: underline; }
