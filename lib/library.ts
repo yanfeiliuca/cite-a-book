@@ -10,7 +10,7 @@ const catalogue:Book[]=[
  {...empty,title:'To Kill a Mockingbird',author:'Harper Lee',publisher:'Harper Perennial Modern Classics',year:'2006',isbn:'9780061120084'}
 ].map(b=>({...b,url:root+'/isbn/'+b.isbn,cover:`https://covers.openlibrary.org/b/isbn/${b.isbn}-S.jpg`}))
 const year=(s:string)=>s?.match(/\b\d{4}\b/)?.[0]||''
-export async function lookup(query:string,signal:AbortSignal,stage:(n:number)=>void):Promise<Book[]>{
+export async function lookup(query:string,signal:AbortSignal,stage:(n:number)=>void,localOnly=false):Promise<Book[]>{
  const code=isbnText(query),exact=validISBN(code)
  // Compare the shared registration digits of ISBN-10 and its 978 ISBN-13.
  if(exact){
@@ -19,6 +19,7 @@ export async function lookup(query:string,signal:AbortSignal,stage:(n:number)=>v
   if(local)return [local]
  }
  const cached=exact?[]:catalogue.filter(b=>query.length>=4&&b.title.toLowerCase().includes(query.toLowerCase()))
+ if(localOnly){if(cached.length)return cached;throw Error('library')}
  async function get(path:string){const r=await fetch(root+path,{signal});if(r.status===404)return null;if(!r.ok)throw Error('library');return r.json()}
  try{
  if(exact){

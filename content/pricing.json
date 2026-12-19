@@ -13,8 +13,8 @@
   "sections": [
     {
       "id": "plans",
-      "title": "Choose a plan",
-      "body": ""
+      "title": "Choose your plan",
+      "body": "Start free for quick one-off references. Find a book by ISBN or title, see its editions and copy a formatted entry and in-text citation."
     },
     {
       "id": "compare",
@@ -22,7 +22,7 @@
       "body": "Plus features below are planned, not available today.",
       "table": {
         "columns": [
-          "Feature",
+          "What you get",
           "Free",
           "Plus"
         ],
@@ -36,6 +36,13 @@
           },
           {
             "cells": [
+              "Lookups per day",
+              "5",
+              "300"
+            ]
+          },
+          {
+            "cells": [
               "Search",
               "One book at a time",
               "Batch ISBN lookup"
@@ -45,11 +52,36 @@
             "cells": [
               "Saved books",
               "This browser",
-              "Across devices"
+              "500 across devices"
+            ]
+          },
+          {
+            "cells": [
+              "Batch export",
+              "Not included",
+              "100 books at once"
+            ]
+          },
+          {
+            "cells": [
+              "Billing",
+              "None",
+              "Monthly or yearly"
             ]
           }
-        ]
-      }
+        ],
+        "caption": "Free and Plus compared"
+      },
+      "items": [
+        {
+          "title": "Plus: for term-long projects",
+          "body": "$1 for your first month, new customers only, then $4.99 a month. 300 lookups a day, 500 saved books and batch export of 100 books at once, so a bibliography is ready in one pass. After the first month, Plus renews at the regular monthly price on the same date each month."
+        },
+        {
+          "title": "Plus yearly: for a full school year",
+          "body": "$4.16 a month, save 17%, billed $49.90 yearly. The same 300 lookups a day, 500 saved books and 100-book batch export as monthly Plus."
+        }
+      ]
     },
     {
       "id": "payment",
@@ -60,7 +92,7 @@
   "faq": [
     {
       "question": "What happens after five lookups?",
-      "answer": "You can still enter book details manually and copy the formatted references. The lookup allowance resets daily."
+      "answer": "Lookups pause for the day when you reach the free limit. Your references stay yours to copy. You can still enter book details manually and copy the formatted references. The lookup allowance resets daily."
     },
     {
       "question": "Can I take my references to another computer?",

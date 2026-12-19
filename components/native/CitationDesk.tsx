@@ -28,15 +28,28 @@ export function CitationDesk({u,initial}:{u:UiStrings,initial:Style}){
  clear();const ctrl=new AbortController();controller.current=ctrl;P(5)
  let searching=false
  try{
- const charge=()=>fetch('/api/lookup/allowance',{method:'POST',headers:{'Content-Type':'application/json'},body:'{}',signal:ctrl.signal})
+ let localOnly=false
+ const charge=async()=>{
+  const response=await fetch('/api/lookup/allowance',{method:'POST',headers:{'Content-Type':'application/json'},body:'{}',signal:ctrl.signal})
+  // Static hosts without a POST handler can only search the bundled catalogue.
+  if(![404,405,501].includes(response.status)||response.headers.get('content-type')?.includes('application/json')){
+   if(response.status===429)return u.limit
+   return response.ok&&(await response.json()).ok?'':u.service
+  }
+  localOnly=true
+  const key='cite-local-allowance',day=new Date().toISOString().slice(0,10)
+  const saved=JSON.parse(localStorage.getItem(key)||'{}')
+  const used=saved.day===day?Number(saved.used):0
+  if(!(used<5))return u.limit
+  localStorage.setItem(key,JSON.stringify({day,used:used+1}))
+  return ''
+ }
  // Serialize first use across tabs so they share the server-issued cookie.
  const a=await (navigator.locks?navigator.locks.request('cite-allowance',{signal:ctrl.signal},charge):charge())
  if(ctrl.signal.aborted)return
- if(a.status===429){E(u.limit);return}
- if(!a.ok||!(await a.json()).ok){E(u.service);return}
- if(ctrl.signal.aborted)return
+ if(a){E(a);return}
  searching=true
- const found=await lookup(term,ctrl.signal,n=>{if(!ctrl.signal.aborted)P(n)})
+ const found=await lookup(term,ctrl.signal,n=>{if(!ctrl.signal.aborted)P(n)},localOnly)
  if(ctrl.signal.aborted)return
  R(found);if(!found.length)E(u.notFound);else reveal('editions')
  }catch{if(!ctrl.signal.aborted)E(searching?u.unavailable:u.service)}finally{if(controller.current===ctrl){controller.current=null;P(0)}}
