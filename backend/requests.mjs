@@ -9,7 +9,7 @@ async function allowed(subject,db,path){
  db.prepare('INSERT INTO daily_usage VALUES(?,?,1) ON CONFLICT(bucket) DO UPDATE SET count=count+1 WHERE count<5 RETURNING count').bind(bucket,day)])
  return result.results.length===1
 }
-export async function handle(request,{DB}){
+export async function handle(request,{DB,SHIPSITE_ENVIRONMENT}){
  if(new URL(request.url).pathname==='/api/auth/config'&&request.method==='GET')return Response.json({enabled:false,configured:false});
  const {origin,pathname}=new URL(request.url)
  if(request.method!=='POST')return reply(405)
@@ -47,7 +47,10 @@ export async function handle(request,{DB}){
  if(pathname==='/api/_site/contact'){
   const {email,message}=body
   if(typeof email!=='string'||typeof message!=='string'||!message.trim()||message.length>5000||email.length>254||!/^\S+@[^\s@]+\.\S+$/.test(email))return reply(400)
-  if(!await allowed(request.headers.get('CF-Connecting-IP'),DB,pathname))return reply(429)
+  // Preview visits share an outbound address. Never trust a visit header in production.
+  const visit=SHIPSITE_ENVIRONMENT==='preview' && request.headers.get('x-shipsite-qa-visit')
+  const visitor=visit ? `visit:${visit}` : request.headers.get('CF-Connecting-IP')
+  if(!await allowed(visitor,DB,pathname))return reply(429)
   const payload=JSON.stringify({name:'',email,message:message.trim()})
   await DB.prepare('INSERT INTO shipsite_contact_messages(id,path,payload,created_at) VALUES(?,?,?,?)').bind('msg_'+crypto.randomUUID().replaceAll('-','').slice(0,16),'/contact/',payload,new Date().toISOString()).run()
   return reply()
