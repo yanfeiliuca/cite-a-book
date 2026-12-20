@@ -1196,6 +1196,7 @@
   ],
   "footerNote": "Cite a Book is independent of the publishers of the style manuals and the catalogs it searches.",
   "attribution": false,
+  "contactEmail": "support@citeabook.com",
   "freeFirstLaunch": {
     "reason": "no_domain",
     "deferred": [
