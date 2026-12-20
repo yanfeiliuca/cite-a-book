@@ -1206,6 +1206,7 @@
   },
   "analyticsTags": {
     "ga4": "G-037C8EZ0J9",
+    "clarity": "zw0q72evby",
     "plausible": {
       "src": "https://plausible.shipsolo.io/js/script.js",
       "domain": "citeabook.com"
