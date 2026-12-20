@@ -1,4 +1,5 @@
 'use client'
+import {track} from '@/lib/shipsite-events'
 import {useState,useRef,useEffect} from 'react'
 import {ToolFrame,Field,Fields,PrimaryAction} from '@/components/Layout'
 import type {UiStrings} from '@/lib/ui-strings'
@@ -23,7 +24,7 @@ export function CitationDesk({u,initial}:{u:UiStrings,initial:Style}){
  if(!manual)Q(input)
  const term=input.trim()
  if(manual?!ready:!term){E(manual?u.needTitle:u.required);document.getElementById(manual?'title':'query')?.focus();return}
- E('');if(manual){D(true);H(false);reveal('answer');return}
+ E('');if(manual){track('task_start',{tool:'cite'});D(true);track('task_complete',{tool:'cite'});H(false);reveal('answer');return}
  const isbn=isbnText(term);if(/^\d{8,}[X]?$/.test(isbn)&&!validISBN(isbn)){E(u.invalid);return}
  clear();const ctrl=new AbortController();controller.current=ctrl;P(5)
  let searching=false
@@ -54,7 +55,7 @@ export function CitationDesk({u,initial}:{u:UiStrings,initial:Style}){
  R(found);if(!found.length)E(u.notFound);else reveal('editions')
  }catch{if(!ctrl.signal.aborted)E(searching?u.unavailable:u.service)}finally{if(controller.current===ctrl){controller.current=null;P(0)}}
  }
- function select(b:Book){B(b);D(true);E('');H(false);reveal('answer')}
+ function select(b:Book){B(b);D(true);track('task_complete',{tool:'cite'});E('');H(false);reveal('answer')}
  const field=(k:keyof Book)=><Field key={k} htmlFor={k} label={u[k]}><input id={k} name={k} data-tool-input={k} value={book[k]} onChange={e=>{B({...book,[k]:e.target.value});E('')}}/></Field>
  const editor=<div className="editor">{field('title')}{field('author')}<small>{u.names}</small><Fields columns={2}>{field('publisher')}{field('year')}{field('edition')}{field('page')}</Fields><details><summary>{u.more}</summary><Fields columns={2}>{field('editor')}{field('translator')}{field('doi')}{field('url')}{field('isbn')}</Fields></details></div>
  const check=(['author','year','publisher','title'] as const).filter(k=>!book[k].trim()||k==='year'&&!/^\d{4}$/.test(book.year))
@@ -62,7 +63,7 @@ export function CitationDesk({u,initial}:{u:UiStrings,initial:Style}){
  function copy(entries:(Entry|string)[],label=u.copy){return <button type="button" className="mini" onClick={async()=>{
  const text=entries.map(e=>typeof e==='string'?e:plain(e)).join('\n\n');const div=document.createElement('div');for(const entry of entries){const p=document.createElement('p');if(typeof entry==='string')p.textContent=entry;else{const i=document.createElement('i');i.textContent=entry.title;p.append(entry.prefix,i,entry.suffix)}div.append(p)}
  try{if(navigator.clipboard.write&&typeof ClipboardItem!=='undefined')await navigator.clipboard.write([new ClipboardItem({'text/plain':new Blob([text],{type:'text/plain'}),'text/html':new Blob([div.innerHTML],{type:'text/html'})})]);else await navigator.clipboard.writeText(text);notify(u.copied)}catch{try{await navigator.clipboard.writeText(text);notify(u.copied)}catch{notify(u.failed)}}}}>{label}</button>}
- const formats=(list:Book[])=><div className="actions ss-cluster"><strong>{u.downloads}</strong>{(['docx','bib','ris'] as Format[]).map(f=><button className="ss-secondary" type="button" key={f} onClick={()=>download(list,style,f)}>.{f}</button>)}</div>
+ const formats=(list:Book[])=><div className="actions ss-cluster"><strong>{u.downloads}</strong>{(['docx','bib','ris'] as Format[]).map(f=><button className="ss-secondary" type="button" key={f} onClick={async()=>{await download(list,style,f);track('export',{format:f})}}>.{f}</button>)}</div>
  const switches=<div className="switches ss-cluster" role="group" aria-label={u.style}>{styles.map(s=><button className="ss-secondary" key={s} type="button" aria-pressed={s===style} onClick={()=>S(s)}>{u[s]}</button>)}</div>
  const state=busy?'working':error?'error':done?'result':'idle'
  return <ToolFrame id="cite" label={u.tool} state={state} className="desk">

@@ -130,8 +130,8 @@
       "answer": "Often yes. In the notes and bibliography system, the bibliography lists every source in alphabetical order, even though footnotes already name them. Some instructors drop it for short papers, so check your assignment."
     },
     {
-      "question": "How do I cite the same book again?",
-      "answer": "Use a short note: the author’s last name, a short title and the page, such as Morrison, Beloved, 90. Your instructor may allow the older “Ibid.”, but the short note is the safer default."
+      "question": "Can I use “Ibid.” in Chicago notes?",
+      "answer": "Your instructor may allow the older “Ibid.”, but the short note is the safer default."
     },
     {
       "question": "Do I italicize the title in a footnote?",
@@ -178,10 +178,10 @@
           },
           {
             "@type": "Question",
-            "name": "How do I cite the same book again?",
+            "name": "Can I use “Ibid.” in Chicago notes?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Use a short note: last name, short title and page."
+              "text": "Your instructor may allow the older “Ibid.”, but the short note is the safer default."
             }
           },
           {

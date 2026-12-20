@@ -23,7 +23,7 @@ export async function handle(request,{DB,SHIPSITE_ENVIRONMENT}){
   const page=path.split(/[?#]/)[0]
   if(!/^\/(?:[a-z-]+\/)?$/.test(page))return reply(400)
   const clean={}
-  for(const key of ['retry','probe','tool','capability','operation','reason','error','source','format','where','moment','offer','plan','tier','product','variant','experiment','utm_source','utm_medium','utm_campaign','utm_content','referrer','device']){
+  for(const key of ['entrance','retry','probe','tool','capability','operation','reason','error','source','format','where','moment','offer','plan','tier','product','variant','experiment','utm_source','utm_medium','utm_campaign','utm_content','referrer','device']){
    const value=props?.[key]
    if(typeof value==='boolean'||typeof value==='number'||(typeof value==='string'&&/^[\w.: -]{1,96}$/.test(value)))clean[key]=value
   }
