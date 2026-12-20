@@ -1180,6 +1180,7 @@
     }
   ],
   "footerNote": "Cite a Book is independent of the publishers of the style manuals and the catalogs it searches.",
+  "attribution": false,
   "freeFirstLaunch": {
     "reason": "no_domain",
     "deferred": [
@@ -1188,7 +1189,6 @@
       "payment_platform"
     ]
   },
-  "attribution": false,
   "analyticsTags": {
     "ga4": "G-037C8EZ0J9"
   },
