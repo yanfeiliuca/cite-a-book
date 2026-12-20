@@ -1,0 +1,29 @@
+{
+  "title": "About Cite a Book",
+  "description": "Learn who Cite a Book is for, what its book citations include, and how to check the edition, publication year, and publisher before you copy.",
+  "h1": "About Cite a Book",
+  "heroText": "Cite a Book helps college and graduate students cite the specific book they used. It gives you an APA 7 reference list entry and in-text citation, an MLA 9 works cited entry and in-text citation, or a Chicago footnote and bibliography entry.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "how-it-works",
+      "title": "What the tool checks",
+      "body": "The tool flags missing or unclear details and formats the information you provide in your browser. Those checks don’t verify the edition. You confirm that the details match the copy you used."
+    },
+    {
+      "id": "fictional-example",
+      "title": "Fictional example: The River Atlas",
+      "body": "Northbank Press published the first edition of *The River Atlas* in 2018. Alder House published the second edition in 2023. Both editions have the same title, so a title match alone could give you the wrong year and publisher."
+    },
+    {
+      "id": "check-your-copy",
+      "title": "Where to check your book",
+      "body": "Find the title page near the front of the book and check the full title and author. Then look on the back of that page or on a nearby copyright page for the edition statement, publisher, publication year, and ISBN. Use the publication year of the edition you consulted, which may not be the earliest copyright year listed."
+    },
+    {
+      "id": "prepare-your-citation",
+      "title": "Prepare your citation",
+      "body": "Once you have those details, [look up the book by title or ISBN, or enter the details by hand](/). If you want to see how the finished citation should look, compare it with the worked examples for [APA](/apa/) or [Chicago](/chicago/). The goal is to give your reader enough information to find the edition you used."
+    }
+  ]
+}

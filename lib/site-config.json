@@ -293,6 +293,17 @@
       "verdict": "not_applicable",
       "publicExposure": true,
       "lastModified": "2026-12-19"
+    },
+    {
+      "path": "/about/",
+      "contentKey": "about",
+      "role": "about",
+      "title": "About Cite a Book",
+      "description": "Learn who Cite a Book is for, what its book citations include, and how to check the edition, publication year, and publisher before you copy.",
+      "index": true,
+      "navLabel": "About",
+      "lastModified": "2026-12-20",
+      "canonical": "/about/"
     }
   ],
   "nav": [
@@ -1147,6 +1158,10 @@
     {
       "title": "Support",
       "links": [
+        {
+          "label": "About",
+          "href": "/about/"
+        },
         {
           "label": "Pricing",
           "href": "/pricing/"
