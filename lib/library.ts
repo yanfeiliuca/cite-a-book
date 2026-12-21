@@ -1,3 +1,4 @@
+import {editions as pressBooks} from './algorithm-editions'
 import {empty, isbnText,validISBN,type Book} from './citations'
 const root='https://openlibrary.org'
 // A small local catalogue also works when Open Library is offline. Keep edition identifiers and attribution.
@@ -10,6 +11,7 @@ const catalogue:Book[]=[
  {...empty,title:'To Kill a Mockingbird',author:'Harper Lee',publisher:'Harper Perennial Modern Classics',year:'2006',isbn:'9780061120084'}
 ].map(b=>({...b,url:root+'/isbn/'+b.isbn,cover:`https://covers.openlibrary.org/b/isbn/${b.isbn}-S.jpg`}))
 const year=(s:string)=>s?.match(/\b\d{4}\b/)?.[0]||''
+catalogue.push(...pressBooks)
 export async function lookup(query:string,signal:AbortSignal,stage:(n:number)=>void,localOnly=false):Promise<Book[]>{
  const code=isbnText(query),exact=validISBN(code)
  // Compare the shared registration digits of ISBN-10 and its 978 ISBN-13.
