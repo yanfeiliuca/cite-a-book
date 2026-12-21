@@ -24,7 +24,7 @@
     {
       "id": "rules",
       "title": "MLA 9 rules for books",
-      "body": "A book entry is built from a few elements in a fixed order, and the in-text citation points back to it.",
+      "body": "A book entry is built from a few elements in a fixed order, and the in-text citation points back to it. When you cite a book MLA style and name the author in your sentence, put only the page number in parentheses: Morrison describes the house (88). See the [MLA Style Center’s quick guide](https://style.mla.org/works-cited/works-cited-a-quick-guide/) and [Purdue OWL’s MLA book examples](https://owl.purdue.edu/owl/research_and_citation/mla_style/mla_formatting_and_style_guide/mla_works_cited_page_books.html) for more entry formats.",
       "items": [
         {
           "title": "Core order",
@@ -44,7 +44,7 @@
         },
         {
           "title": "Ebook",
-          "body": "An ebook is cited like the print book, with its format or platform named after the title when your reader needs to know which version you used."
+          "body": "An ebook is cited like the print book, with its format or platform named after the title when your reader needs to know which version you used. To cite a book MLA style without stable page numbers, leave out the page rather than using a device location."
         },
         {
           "title": "In-text citation",
@@ -55,7 +55,7 @@
     {
       "id": "examples",
       "title": "MLA 9 book examples",
-      "body": "The same elements, shown for the book types students cite most.",
+      "body": "The same elements, shown for the book types students cite most. If you cite a book MLA style alongside another by the same author, add a short title to distinguish them.",
       "steps": [
         {
           "title": "Search",

@@ -7,7 +7,7 @@ import {Reading,Text} from './Reading'
 export default function ApaPage({config,content,route}:NativeRouteProps){
  const u=uiStringsFor(config.language)
  return <><SiteHeader config={config} route={route}/><main id="main" className="Apa-guide">
- <HeroTool title={content.h1} id="generator" intro={<span><Text s={content.heroText}/></span>}><CitationDesk initial="apa" u={u}/></HeroTool>
+ <HeroTool title={content.h1} id="generator" intro={<span><Text s={content.heroText}/>{" "}<small>Last updated <time dateTime="2026-12-21" itemProp="dateModified">December 21, 2026</time></small></span>}><CitationDesk initial="apa" u={u}/></HeroTool>
  {content.sections.map(s=>{
   const items=s.items ?? []
   const split=s.id==='rules' ? items.findIndex(item=>item.title==='Edited book')+1 : 0

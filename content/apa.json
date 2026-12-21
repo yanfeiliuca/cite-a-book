@@ -24,7 +24,7 @@
     {
       "id": "rules",
       "title": "APA 7 book rules",
-      "body": "An APA 7 book entry has four parts: author, date, title and source. The [APA Publication Manual](https://apastyle.apa.org/products/publication-manual-7th-edition) sets them; a [university APA 7 guide](https://libguides.jcu.edu.au/apa/reference-list) shows more cases.",
+      "body": "An APA 7 book entry has four parts: author, date, title and source. The [APA Publication Manual](https://apastyle.apa.org/products/publication-manual-7th-edition) sets them; a [university APA 7 guide](https://libguides.jcu.edu.au/apa/reference-list) shows more cases. When you cite a book APA style, distinguish two books by the same author from the same year with letters such as 2022a and 2022b. Use the same letters in your text and reference list.",
       "items": [
         {
           "title": "Author",
@@ -40,7 +40,7 @@
         },
         {
           "title": "Publisher",
-          "body": "Name the publisher without the city. If the author is also the publisher, leave the author out of the publisher slot."
+          "body": "Name the publisher without the city. If the author is also the publisher, leave the author out of the publisher slot. If you cite a book APA style with two publishers, list both in the order shown, separated by a semicolon."
         },
         {
           "title": "Edited book",
@@ -55,7 +55,7 @@
     {
       "id": "examples",
       "title": "APA 7 examples",
-      "body": "Each example shows the reference list entry and how it appears in the text.",
+      "body": "Each example shows the reference list entry and how it appears in the text. To cite a book APA style in a block quotation of 40 words or more, put the parenthetical citation after the final punctuation.",
       "steps": [
         {
           "title": "Single author, first edition",

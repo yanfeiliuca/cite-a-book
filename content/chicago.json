@@ -24,7 +24,7 @@
     {
       "id": "rules",
       "title": "Chicago rules for books",
-      "body": "This page follows the notes and bibliography system, where the first footnote carries the full details.",
+      "body": "This page follows the notes and bibliography system, where the first footnote carries the full details. When you cite a book Chicago style using footnotes, place the superscript note number after the closing punctuation of the sentence.",
       "items": [
         {
           "title": "First footnote",
@@ -32,7 +32,7 @@
         },
         {
           "title": "Later footnotes",
-          "body": "After the first full note, shorten to the author’s last name, a short title and the page: Morrison, Beloved, 90."
+          "body": "After the first full note, shorten to the author’s last name, a short title and the page: Morrison, Beloved, 90. If you cite a book Chicago style more than once, give each note a new number, even for the same page."
         },
         {
           "title": "Bibliography entry",
@@ -55,7 +55,7 @@
     {
       "id": "examples",
       "title": "Chicago book examples",
-      "body": "Each row shows the footnote and the bibliography entry for the same book.",
+      "body": "Each row shows the footnote and the bibliography entry for the same book. To cite a book Chicago style alongside another source in one footnote, separate the citations with a semicolon.",
       "steps": [
         {
           "title": "Search",
