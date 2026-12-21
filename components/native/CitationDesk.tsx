@@ -68,7 +68,7 @@ export function CitationDesk({u,initial,prefill=""}:{u:UiStrings,initial:Style,p
  const state=busy?'working':error?'error':done?'result':'idle'
  return <ToolFrame id="cite" label={u.tool} state={state} className="desk">
  <div className="ss-stack" data-capability="cite" data-operation="cite" data-tool="cite" data-state={state} data-error={error?'lookup':undefined}>
- <form onSubmit={e=>{e.preventDefault();run(e.currentTarget)}}>
+ <form className={!manual&&!done?"ss-region ss-stack":"ss-stack"} onSubmit={e=>{e.preventDefault();run(e.currentTarget)}}>
  {!manual?<Field htmlFor="query" label={u.query}><input id="query" name="query" data-tool-input="query" autoComplete="off" placeholder={u.placeholder} value={query} onChange={e=>{clear();Q(e.target.value)}}/></Field>:!done?editor:null}
  {error&&<p role="alert">{error}</p>}
  {(!manual||!done)&&<PrimaryAction type="submit" aria-disabled={manual&&!ready} data-tool-action="primary" data-tool-primary="cite">{busy?u.cancel:manual?ready?u.make:u.needTitle:ready?u.start:u.wait}</PrimaryAction>}

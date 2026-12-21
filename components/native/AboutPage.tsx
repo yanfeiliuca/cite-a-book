@@ -12,7 +12,7 @@ export default function AboutPage({ config, content, route }: NativeRouteProps) 
         <p><Text s={content.heroText} /></p>
       </div>
       {content.sections.map(section => (
-        <Section key={section.id} id={section.id} title={section.title} band={section.id === 'fictional-example'}>
+        <Section key={section.id} id={section.id} title={section.title}>
           <Reading s={section} />
         </Section>
       ))}

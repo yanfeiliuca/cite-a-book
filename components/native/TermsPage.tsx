@@ -7,7 +7,7 @@ export default function TermsPage({config,content,route}:NativeRouteProps){
  const u=uiStringsFor(config.language)
  return <><SiteHeader route={route} config={config}/><main id="main" className="folio terms">
  <div className="folioHead"><h1>{content.h1}</h1><p><Text s={content.heroText}/></p></div>
- {content.sections.map((s,i)=><Section id={s.id} key={s.id} title={s.title} band={i===1}><Reading s={s}/></Section>)}
+ {content.sections.map((s,i)=><Section id={s.id} key={s.id} title={s.title}><Reading s={s}/></Section>)}
  {!!content.faq?.length&&<Section title={u.faq}><Faq items={content.faq.map(f=>({...f,answer:<Text s={f.answer}/>}))}/></Section>}
  </main><SiteFooter config={config}/></>
 }

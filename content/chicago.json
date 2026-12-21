@@ -24,7 +24,7 @@
     {
       "id": "rules",
       "title": "Chicago rules for books",
-      "body": "This page follows the notes and bibliography system, where the first footnote carries the full details. When you cite a book Chicago style using footnotes, place the superscript note number after the closing punctuation of the sentence.",
+      "body": "This page follows the [notes and bibliography system](https://www.chicagomanualofstyle.org/tools_citationguide/citation-guide-1.html), where the first footnote carries the full details. When you cite a book Chicago style using footnotes, place the superscript note number after the closing punctuation of the sentence.",
       "items": [
         {
           "title": "First footnote",
@@ -48,7 +48,7 @@
         },
         {
           "title": "Author-date variant",
-          "body": "Chicago also has an author-date system, with the year after the author and a citation like (Morrison 1987, 88). The examples here use notes and bibliography."
+          "body": "Chicago also has an [author-date system](https://www.chicagomanualofstyle.org/tools_citationguide/citation-guide-2.html), with the year after the author and a citation like (Morrison 1987, 88). The examples here use notes and bibliography."
         }
       ]
     },
