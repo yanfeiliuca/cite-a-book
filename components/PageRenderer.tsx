@@ -1,3 +1,4 @@
+import DeferredFonts from "./DeferredFonts";
 import type { Route, SiteConfig, SiteLocale } from "../lib/site-config";
 import { absoluteSiteUrl, hreflangAlternates, isPreviewDeployment, localeNav, localeNavGroups, localeNavMore, normalizeRoutePath, ogLocaleFor } from "../lib/site-config";
 import type { PageContent } from "../lib/content";
@@ -396,13 +397,6 @@ export function PageRenderer({ route, content, config, locale }: { route: Route;
         <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
         <link rel="manifest" href="/site.webmanifest" />
         <meta name="theme-color" content={v?.colors?.background ?? "#0f141a"} />
-        {fontLinks.length ? <link rel="preconnect" href="https://fonts.googleapis.com" /> : null}
-        {fontLinks.length ? <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" /> : null}
-        {/* W6-2: preload the font stylesheets so discovery does not wait for
-            HTML parse order — the single cheapest FOUT/CLS cut available
-            without self-hosting. display=swap already rides in each URL. */}
-        {fontLinks.map((href) => <link key={`preload-${href}`} rel="preload" as="style" href={href} />)}
-        {fontLinks.map((href) => <link key={href} rel="stylesheet" href={href} />)}
         <meta property="og:site_name" content={config.brandName} />
         <meta property="og:title" content={pageTitle} />
         <meta property="og:description" content={pageDescription} />
@@ -424,6 +418,7 @@ export function PageRenderer({ route, content, config, locale }: { route: Route;
         {recipeStyles ? (recipeStylesHref ? <link rel="stylesheet" href={recipeStylesHref} /> : <style data-shipsite-sheet="recipe" dangerouslySetInnerHTML={{ __html: recipeStyles }} />) : null}
       </head>
       <body data-composition="native-authored">
+        <DeferredFonts urls={fontLinks} />
         {/* Nothing is stamped around the page: the skip link, the preview
             notice, sign-in, checkout, analytics and ads are the site's own
             code (owner 2026-11-20); QA measures each outcome. */}
