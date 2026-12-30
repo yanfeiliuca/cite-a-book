@@ -15,7 +15,50 @@ import { nativeRoutes } from "./native/registry";
 // One reload when a hashed chunk from the page's deploy is gone. The next deploy keeps those files; this covers the open tab.
 // A late import can fail during export. Capture edits before handlers clear
 // their file inputs. A reload loses the in-memory files even if text survives.
-const CHUNK_RELOAD_SCRIPT = `(function(){try{var k="shipsite-chunk-reload:"+location.pathname;var edited=false;function edit(){edited=true}["input","change","drop","paste"].forEach(function(type){addEventListener(type,edit,true)});function once(){if(edited)return;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1")}catch(e){return}location.reload()}addEventListener("error",function(e){var t=e.target;if(!t||(t.tagName!=="SCRIPT"&&t.tagName!=="LINK"))return;if(String(t.src||t.href||"").indexOf("/_next/static/")>=0)once()},true);addEventListener("unhandledrejection",function(e){var r=e.reason;if(r&&(r.name==="ChunkLoadError"||/ChunkLoadError|Loading chunk .+ failed/.test(String((r&&r.message)||r))))once()})}catch(e){}})();`;
+const CHUNK_RELOAD_SCRIPT = `(function(){
+  var key = "shipsite-chunk-reload:" + location.pathname;
+  var interacted = false;
+  function protect(){ interacted = true; }
+  ["input", "change", "drop", "paste"].forEach(function(type){
+    window.addEventListener(type, protect, true);
+  });
+  function action(event){
+    var target = event.target;
+    if (!target.closest || !target.closest("[data-tool], [data-tool-action], [data-tool-primary]")) return;
+    protect();
+    if (event.type === "submit" || target.closest("button, [data-tool-action]")) {
+      var notice = document.querySelector("[data-chunk-error]");
+      if (notice) notice.hidden = true;
+    }
+  }
+  window.addEventListener("click", action, true);
+  window.addEventListener("submit", action, true);
+  function warn(){
+    var notice = document.querySelector("[data-chunk-error]");
+    if (notice) notice.hidden = false;
+  }
+  function recover(){
+    if (!interacted) {
+      try {
+        if (!sessionStorage.getItem(key)) {
+          sessionStorage.setItem(key, "1");
+          location.reload();
+          return;
+        }
+      } catch(e) { /* Without a reload guard, keep the page. */ }
+    }
+    if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", warn, {once:true});
+    else warn();
+  }
+  window.addEventListener("error", function(e){
+    var t = e.target;
+    if (t && (t.tagName === "SCRIPT" || t.tagName === "LINK") && String(t.src || t.href || "").includes("/_next/static/")) recover();
+  }, true);
+  window.addEventListener("unhandledrejection", function(e){
+    var r = e.reason;
+    if (r && (r.name === "ChunkLoadError" || /ChunkLoadError|Loading chunk .+ failed|Failed to load chunk|Failed to fetch dynamically imported module/i.test(String(r.message || r)))) recover();
+  });
+})();`;
 
 function isPlaceholderHost(host: string): boolean {
   return /\.example(?:\.com)?$/i.test(host) || host.endsWith(".example");
