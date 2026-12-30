@@ -63,7 +63,12 @@ export function CitationDesk({u,initial,prefill=""}:{u:UiStrings,initial:Style,p
  }catch{if(!ctrl.signal.aborted)E(searching?u.unavailable:u.service)}finally{if(controller.current===ctrl){controller.current=null;P(0)}}
  }
  function select(b:Book){B(b);D(true);track('task_complete',{tool:'cite'});E('');H(false);reveal('answer')}
- const field=(k:keyof Book)=><Field key={k} htmlFor={k} label={u[k]}><input id={k} name={k} data-tool-input={k} value={book[k]} onChange={e=>{B({...book,[k]:e.target.value});E('')}}/></Field>
+ const field=(k:keyof Book)=>{
+  const props={id:k,name:k,'data-tool-input':k,value:book[k],onChange:(e:React.ChangeEvent<HTMLInputElement|HTMLTextAreaElement>)=>{B({...book,[k]:e.target.value.replace(/[\r\n]/g,'')});E('')}}
+  return <Field key={k} htmlFor={k} label={u[k]}>{k==='author'||k==='url'
+   ? <textarea rows={3} {...props}/>
+   : <input {...props}/>}</Field>
+ }
  const editor=<div className="editor">{field('title')}{field('author')}<small>{u.names}</small><Fields columns={2}>{field('publisher')}{field('year')}{field('edition')}{field('page')}</Fields><details><summary>{u.more}</summary><Fields columns={2}>{field('editor')}{field('translator')}{field('doi')}{field('url')}{field('isbn')}</Fields></details></div>
  const check=(['author','year','publisher','title'] as const).filter(k=>!book[k].trim()||k==='year'&&!/^\d{4}$/.test(book.year))
  const same=books.some(b=>JSON.stringify(b)===JSON.stringify(book))
