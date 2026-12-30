@@ -12,6 +12,13 @@ function reveal(id:string){requestAnimationFrame(()=>{const el=document.getEleme
 export function CitationDesk({u,initial,prefill=""}:{u:UiStrings,initial:Style,prefill?:string}){
  const [query,Q]=useState(prefill),[style,S]=useState(initial),[book,B]=useState(empty),[manual,M]=useState(false),[results,R]=useState<Book[]>([]),[done,D]=useState(false),[error,E]=useState(''),[progress,P]=useState(0),[toast,T]=useState(''),[books,L]=useState<Book[]>([]),[editing,H]=useState(false)
  const controller=useRef<AbortController|null>(null), timer=useRef(0)
+ const queryInput=useRef<HTMLInputElement>(null)
+ const [hydrated,setHydrated]=useState(false)
+ // Preserve text entered before React attaches the submit handler.
+ useEffect(()=>{
+  if(queryInput.current)Q(queryInput.current.value)
+  setHydrated(true)
+ },[])
  useEffect(()=>{try{const shelf=JSON.parse(localStorage.getItem(store)||'[]');if(Array.isArray(shelf))L(shelf.filter(b=>typeof b?.title==='string'))}catch{}return ()=>controller.current?.abort()},[])
  const update=(list:Book[])=>{L(list);try{localStorage.setItem(store,JSON.stringify(list))}catch{notify(u.problem)}}
  function notify(s:string){T(s);clearTimeout(timer.current);timer.current=window.setTimeout(()=>T(''),2000)}
@@ -70,9 +77,9 @@ export function CitationDesk({u,initial,prefill=""}:{u:UiStrings,initial:Style,p
  <div className="ss-stack" data-capability="cite" data-operation="cite" data-tool="cite" data-state={state} data-error={error?'lookup':undefined}>
  <p role="alert" hidden data-chunk-error="">Part of the citation tool couldn’t load. Your work is still here. Check your connection and try the action again.</p>
  <form className={!manual&&!done?"ss-region ss-stack":"ss-stack"} onSubmit={e=>{e.preventDefault();run(e.currentTarget)}}>
- {!manual?<Field htmlFor="query" label={u.query}><input id="query" name="query" data-tool-input="query" autoComplete="off" placeholder={u.placeholder} value={query} onChange={e=>{clear();Q(e.target.value)}}/></Field>:!done?editor:null}
+ {!manual?<Field htmlFor="query" label={u.query}><input ref={queryInput} id="query" name="query" data-tool-input="query" autoComplete="off" placeholder={u.placeholder} value={query} onChange={e=>{clear();Q(e.target.value)}}/></Field>:!done?editor:null}
  {error&&<p role="alert">{error}</p>}
- {(!manual||!done)&&<PrimaryAction type="submit" aria-disabled={manual&&!ready} data-tool-action="primary" data-tool-primary="cite">{busy?u.cancel:manual?ready?u.make:u.needTitle:ready?u.start:u.wait}</PrimaryAction>}
+ {(!manual||!done)&&<PrimaryAction type="submit" disabled={!hydrated} aria-disabled={!hydrated||(manual&&!ready)} data-tool-action="primary" data-tool-primary="cite">{busy?u.cancel:manual?ready?u.make:u.needTitle:ready?u.start:u.wait}</PrimaryAction>}
  </form>
  {busy&&<div role="status">{u.search}<progress value={progress} max="100"/></div>}
  {!done&&<button className="alternate ss-secondary" type="button" onClick={()=>{clear();M(!manual)}}>{manual?u.back:u.manual}</button>}

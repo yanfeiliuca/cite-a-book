@@ -20,4 +20,4 @@ _(none yet)_
 - 2026-12-19 · 首页各状态截图重复空态，施工后须实际查书、选版并验证复制。 — why: 静态稿未证明进度、结果动效与手机菜单可用。 (from run_ae7ef11f-b96)
 
 ## Lessons
-_(none yet)_
+- 2026-12-30 · Keep citation submit disabled until hydration and preserve early ISBN input. — why: With delayed scripts native form navigation could lose the lookup before edition selection. (from run_42133628-45c)
