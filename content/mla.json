@@ -40,7 +40,7 @@
         },
         {
           "title": "Chapter in an edited book",
-          "body": "Put the chapter title in quotation marks, then the book in italics, then “edited by” and the editor’s name before the publisher."
+          "body": "Start with the chapter author when you cite one essay. For the whole collection, start with the editors instead. Put the chapter title in quotation marks, then the book in italics, then “edited by” and the editors’ names before the publisher.\n\nThe [Cambridge University Press catalogue and contents](https://www.cambridge.org/core/books/cambridge-companion-to-jane-austen/DF2FE1BFFA5937D2F7C5C117B75B5CE7) list Edward Copeland and Juliet McMaster as editors of the 1997 print edition. Jan Fergus wrote chapter 2.\n\n[Return to the book lookup](#cite) and search for The Cambridge Companion to Jane Austen. Choose the 1997 Cambridge University Press edition.\n\n**Whole collection · Works Cited**\n\nAfter copying the book entry, add a comma after Edward, italicize the title and shorten Cambridge University Press to Cambridge UP:\n\nCopeland, Edward, and Juliet McMaster, editors. *The Cambridge Companion to Jane Austen*. Cambridge UP, 1997.\n\n**In-text:** (Copeland and McMaster) for the collection as a whole.\n\n**Chapter · Works Cited (write by hand)**\n\nFergus, Jan. “The Professional Woman Writer.” *The Cambridge Companion to Jane Austen*, edited by Edward Copeland and Juliet McMaster, Cambridge UP, 1997, pp. 12–31.\n\n**In-text:** (Fergus 15). Page 15 is an example. Use the page of your passage in the text, not the chapter’s full range.\n\nThe generator formats the book only. For a chapter, take the author, chapter title and full page range from the contents. Move the editors after the book title and add the range after the year."
         },
         {
           "title": "Ebook",
@@ -110,16 +110,6 @@
             ],
             "status": "working",
             "recordKey": "mla-three-authors",
-            "observedAt": "2026-12-18"
-          },
-          {
-            "cells": [
-              "Chapter in an edited book",
-              "Last, First. “Chapter Title.” Book Title, edited by First Last, Publisher, Year, pp. 12-30.",
-              "(Last 15)"
-            ],
-            "status": "working",
-            "recordKey": "mla-chapter",
             "observedAt": "2026-12-18"
           }
         ],

@@ -12,6 +12,8 @@ const catalogue:Book[]=[
 ].map(b=>({...b,url:root+'/isbn/'+b.isbn,cover:`https://covers.openlibrary.org/b/isbn/${b.isbn}-S.jpg`}))
 const year=(s:string)=>s?.match(/\b\d{4}\b/)?.[0]||''
 catalogue.push(...pressBooks)
+// Cambridge Core: https://doi.org/10.1017/CCOL0521495172
+catalogue.push({...empty,title:'The Cambridge Companion to Jane Austen',editor:'Edward Copeland; Juliet McMaster',publisher:'Cambridge University Press',year:'1997',isbn:'9780521495172',url:'https://www.cambridge.org/core/books/cambridge-companion-to-jane-austen/DF2FE1BFFA5937D2F7C5C117B75B5CE7'})
 export async function lookup(query:string,signal:AbortSignal,stage:(n:number)=>void,localOnly=false):Promise<Book[]>{
  const code=isbnText(query),exact=validISBN(code)
  // Compare the shared registration digits of ISBN-10 and its 978 ISBN-13.
