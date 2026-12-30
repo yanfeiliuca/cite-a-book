@@ -19,7 +19,7 @@ export function CitationDesk({u,initial,prefill=""}:{u:UiStrings,initial:Style,p
  function clear(){controller.current?.abort();P(0);D(false);R([]);B(empty);E('');H(false)}
  async function run(form:HTMLFormElement){
  if(busy){clear();return}
- if(controller.current&&!controller.current.signal.aborted)return
+ if(controller.current&&!controller.current.signal.aborted&&!results.length)return
  const input=String(new FormData(form).get('query')??'')
  if(!manual)Q(input)
  const term=input.trim()
@@ -50,12 +50,16 @@ export function CitationDesk({u,initial,prefill=""}:{u:UiStrings,initial:Style,p
  if(ctrl.signal.aborted)return
  if(a){E(a);return}
  searching=true
- const found=await lookup(term,ctrl.signal,n=>{if(!ctrl.signal.aborted)P(n)},localOnly)
+ let shown=false
+ const found=await lookup(term,ctrl.signal,n=>{if(!shown&&!ctrl.signal.aborted)P(n)},localOnly,books=>{
+  if(ctrl.signal.aborted)return
+  shown=true;P(0);R(books);reveal('editions')
+ })
  if(ctrl.signal.aborted)return
- R(found);if(!found.length)E(u.notFound);else reveal('editions')
+ R(found);if(!found.length)E(u.notFound);else if(!shown)reveal('editions')
  }catch{if(!ctrl.signal.aborted)E(searching?u.unavailable:u.service)}finally{if(controller.current===ctrl){controller.current=null;P(0)}}
  }
- function select(b:Book){B(b);D(true);track('task_complete',{tool:'cite'});E('');H(false);reveal('answer')}
+ function select(b:Book){controller.current?.abort();P(0);B(b);D(true);track('task_complete',{tool:'cite'});E('');H(false);reveal('answer')}
  const field=(k:keyof Book)=><Field key={k} htmlFor={k} label={u[k]}><input id={k} name={k} data-tool-input={k} value={book[k]} onChange={e=>{B({...book,[k]:e.target.value});E('')}}/></Field>
  const editor=<div className="editor">{field('title')}{field('author')}<small>{u.names}</small><Fields columns={2}>{field('publisher')}{field('year')}{field('edition')}{field('page')}</Fields><details><summary>{u.more}</summary><Fields columns={2}>{field('editor')}{field('translator')}{field('doi')}{field('url')}{field('isbn')}</Fields></details></div>
  const check=(['author','year','publisher','title'] as const).filter(k=>!book[k].trim()||k==='year'&&!/^\d{4}$/.test(book.year))

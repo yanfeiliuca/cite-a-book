@@ -14,7 +14,7 @@ const year=(s:string)=>s?.match(/\b\d{4}\b/)?.[0]||''
 catalogue.push(...pressBooks)
 // Cambridge Core: https://doi.org/10.1017/CCOL0521495172
 catalogue.push({...empty,title:'The Cambridge Companion to Jane Austen',editor:'Edward Copeland; Juliet McMaster',publisher:'Cambridge University Press',year:'1997',isbn:'9780521495172',url:'https://www.cambridge.org/core/books/cambridge-companion-to-jane-austen/DF2FE1BFFA5937D2F7C5C117B75B5CE7'})
-export async function lookup(query:string,signal:AbortSignal,stage:(n:number)=>void,localOnly=false):Promise<Book[]>{
+export async function lookup(query:string,signal:AbortSignal,stage:(n:number)=>void,localOnly=false,onLocal?:(books:Book[])=>void):Promise<Book[]>{
  const code=isbnText(query),exact=validISBN(code)
  // Compare the shared registration digits of ISBN-10 and its 978 ISBN-13.
  if(exact){
@@ -22,8 +22,15 @@ export async function lookup(query:string,signal:AbortSignal,stage:(n:number)=>v
    (code.length===10&&b.isbn.slice(0,12)==='978'+code.slice(0,9)))
   if(local)return [local]
  }
- const cached=exact?[]:catalogue.filter(b=>query.length>=4&&b.title.toLowerCase().includes(query.toLowerCase()))
+ const normalized=query.toLowerCase().replace(/\s+/g,' ').trim()
+ const dated=normalized.match(/^(.{4,}?)\s+\(?(\d{4})\)?$/)
+ const cached=exact?[]:catalogue.filter(b=>{
+  const title=b.title.toLowerCase()
+  return normalized.length>=4&&(title.includes(normalized)||
+   !!dated&&b.year===dated[2]&&title.includes(dated[1]))
+ })
  if(localOnly){if(cached.length)return cached;throw Error('library')}
+ if(cached.length)onLocal?.(cached)
  async function get(path:string){const r=await fetch(root+path,{signal});if(r.status===404)return null;if(!r.ok)throw Error('library');return r.json()}
  try{
  if(exact){
