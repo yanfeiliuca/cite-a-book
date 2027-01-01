@@ -28,7 +28,7 @@ import {Reading,Text} from './Reading'
 export default function HomePage({config,content,route}:NativeRouteProps){
  const u=uiStringsFor(config.language)
  return <><SiteHeader config={config} route={route}/><main id="main" className="Home-guide">
- <HeroTool title={content.h1} id="generator" intro={<span><Text s={content.heroText}/>{" "}<small>Last updated <time dateTime="2026-12-20" itemProp="dateModified">December 20, 2026</time></small></span>}><CitationDesk prefill={editions[1].isbn} initial="apa" u={u}/></HeroTool>
+ <HeroTool title={content.h1} id="generator" intro={<span><Text s={content.heroText}/>{" "}<small>Last updated <time dateTime="2026-12-20" itemProp="dateModified">December 20, 2026</time></small></span>}><CitationDesk prefill={editions[1]} initial="apa" u={u}/></HeroTool>
  {content.sections.map((s,i)=><Section id={s.id} key={s.id} title={s.title}>{s.id==='how-it-works'?<div className="ss-stack"><div className="ss-head"><p className="ss-lead"><Text s={s.body}/></p></div>{s.steps?.map((step,j)=><div className="ss-switcher" key={step.title}><div className="ss-stack">
  <div className="ss-head"><h3>{j+1}. {step.title}</h3></div><div className="ss-head"><p className="ss-lead"><Text s={step.body}/></p></div></div>{j===0&&<img src="/images/verso.png" alt="An open book with the edition line highlighted on the copyright page." loading="lazy"/>}{j===1&&<EditionCheck/>}
  </div>)}</div>:<Reading s={s}/>}</Section>)}
