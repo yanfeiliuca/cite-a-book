@@ -9,14 +9,14 @@ import {lookup} from '@/lib/library'
 const store='cite-books-v1'
 function Print({entry:e}:{entry:Entry}){return <>{e.prefix}<i>{e.title}</i>{e.suffix}</>}
 function reveal(id:string){requestAnimationFrame(()=>{const el=document.getElementById(id);if(el&&el.getBoundingClientRect().bottom>innerHeight)el.scrollIntoView({block:'start'})})}
-export function CitationDesk({u,initial,prefill=""}:{u:UiStrings,initial:Style,prefill?:string}){
- const [query,Q]=useState(prefill),[style,S]=useState(initial),[book,B]=useState(empty),[manual,M]=useState(false),[results,R]=useState<Book[]>([]),[done,D]=useState(false),[error,E]=useState(''),[progress,P]=useState(0),[toast,T]=useState(''),[books,L]=useState<Book[]>([]),[editing,H]=useState(false)
+export function CitationDesk({u,initial,prefill}:{u:UiStrings,initial:Style,prefill?:Book}){
+ const [query,Q]=useState(prefill?.isbn??''),[style,S]=useState(initial),[book,B]=useState(prefill??empty),[manual,M]=useState(false),[results,R]=useState<Book[]>(prefill?[prefill]:[]),[done,D]=useState(!!prefill),[error,E]=useState(''),[progress,P]=useState(0),[toast,T]=useState(''),[books,L]=useState<Book[]>([]),[editing,H]=useState(false)
  const controller=useRef<AbortController|null>(null), timer=useRef(0)
  const queryInput=useRef<HTMLInputElement>(null)
  const [hydrated,setHydrated]=useState(false)
  // Preserve text entered before React attaches the submit handler.
  useEffect(()=>{
-  if(queryInput.current)Q(queryInput.current.value)
+  if(queryInput.current && queryInput.current.value!==query){clear();Q(queryInput.current.value)}
   setHydrated(true)
  },[])
  useEffect(()=>{try{const shelf=JSON.parse(localStorage.getItem(store)||'[]');if(Array.isArray(shelf))L(shelf.filter(b=>typeof b?.title==='string'))}catch{}return ()=>controller.current?.abort()},[])
@@ -87,7 +87,7 @@ export function CitationDesk({u,initial,prefill=""}:{u:UiStrings,initial:Style,p
  {(!manual||!done)&&<PrimaryAction type="submit" disabled={!hydrated} aria-disabled={!hydrated||(manual&&!ready)} data-tool-action="primary" data-tool-primary="cite">{busy?u.cancel:manual?ready?u.make:u.needTitle:ready?u.start:u.wait}</PrimaryAction>}
  </form>
  {busy&&<div role="status">{u.search}<progress value={progress} max="100"/></div>}
- {!done&&<button className="alternate ss-secondary" type="button" onClick={()=>{clear();M(!manual)}}>{manual?u.back:u.manual}</button>}
+ {(!done||(!manual&&book===prefill))&&<button className="alternate ss-secondary" type="button" onClick={()=>{clear();M(!manual)}}>{manual?u.back:u.manual}</button>}
  {!done&&results.length>0&&<div id="editions"><h2>{u.choose}</h2>{results.map((b,i)=><button key={i} className="edition" data-edition={i} onClick={()=>select(b)}>{b.cover&&<img src={b.cover} alt="" width="48" height="72" onError={e=>e.currentTarget.hidden=true}/>}<span><strong>{b.title}</strong><br/>{[b.author,b.publisher,b.year,/^[0-9]+$/.test(b.edition)?'Edition '+b.edition:b.edition,b.isbn].filter(Boolean).join(', ')}<br/><small>{b.url.startsWith('https://mitpress.mit.edu/')?'The MIT Press':u.library}</small></span></button>)}</div>}
  {done&&<div className="ss-stack" id="answer" data-tool-output="cite" data-state="result">
  {switches}
